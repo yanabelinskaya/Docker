@@ -1,0 +1,36 @@
+version: '3'
+
+services:
+  api:
+    restart: always
+    build: ./api
+    ports:
+      - 5555:5000
+    depends_on: 
+      - mysql
+
+  frontend:
+    restart: always
+    build: ./frontend
+    ports:
+      - 8456:8954
+    depends_on:
+      - api
+
+  mysql:
+    restart: always
+    image: mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=password
+      - MYSQL_DATABASE=time_db
+    volumes: 
+      - mysql_data_p2:/var/lib/mysql
+
+  adminer:
+    restart: always
+    image: adminer
+    ports:
+      - 7816:8080
+
+volumes:
+  mysql_data_p2:
